@@ -1,2 +1,16 @@
-User-Agent: *
-Disallow:
+# Let search engines read noindex on the public sign-in response only.
+# A specific Google group takes precedence over the zone-wide wildcard group.
+User-agent: Googlebot
+User-agent: Googlebot-News
+User-agent: Googlebot-Image
+User-agent: Googlebot-Video
+Allow: /$
+Allow: /login$
+Allow: /login?
+Disallow: /
+
+User-agent: *
+Allow: /$
+Allow: /login$
+Allow: /login?
+Disallow: /

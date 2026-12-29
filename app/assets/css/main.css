@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: rgba(58, 76, 106, 1);
+  --color-secondary: rgba(112, 149, 195, 1);
+
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Teksara theme synced with Studio CMS light/dark mode (overrides OS prefers-color-scheme) */
+html:not(.dark) teksara-editor[data-teksara-preset] {
+  --teksara-border: #e2e8f0;
+  --teksara-border-strong: #cbd5e1;
+  --teksara-surface: #ffffff;
+  --teksara-color: #1e293b;
+  --teksara-content-color: #1e293b;
+  --teksara-icon-color: #475569;
+  --teksara-active: #f1f5f9;
+  --teksara-muted-color: #64748b;
+  --teksara-code-background: #f1f5f9;
+  --teksara-code-color: #1e293b;
+  --teksara-inline-code-background: #f1f5f9;
+  --teksara-inline-code-color: #1e293b;
+  --teksara-tooltip-border: #e2e8f0;
+  --teksara-tooltip-surface: #ffffff;
+  --teksara-tooltip-color: #1e293b;
+  --teksara-link-color: #3a4c6a;
+  --teksara-drop-color: #7095c3;
+  --teksara-selection-background: rgb(112 149 195 / 0.25);
+  --teksara-selection-color: #0f172a;
+}
+
+html:not(.dark) teksara-editor[data-teksara-chrome="markdown"] .teksara-markdown-surface {
+  --_md-heading: #1d4ed8;
+  --_md-bold: #9a3412;
+  --_md-italic: #7e22ce;
+  --_md-strike: #64748b;
+  --_md-marker: #7e22ce;
+  --_md-quote: #64748b;
+  --_md-code: #166534;
+  --_md-link: #3a4c6a;
+  --_md-tag: #0f766e;
+  --_md-table: #0369a1;
+  --_md-active-line: color-mix(in srgb, #94a3b8 14%, transparent);
+  --_md-active-line-num: #334155;
+  --_md-gutter-color: #94a3b8;
+  --_md-caret: #0f172a;
+}
+
+html.dark teksara-editor[data-teksara-preset] {
+  --teksara-border: #334155;
+  --teksara-border-strong: #475569;
+  --teksara-surface: #111519;
+  --teksara-color: #e2e8f0;
+  --teksara-content-color: #e2e8f0;
+  --teksara-icon-color: #cbd5e1;
+  --teksara-active: #1e293b;
+  --teksara-muted-color: #94a3b8;
+  --teksara-code-background: #1e293b;
+  --teksara-code-color: #e2e8f0;
+  --teksara-inline-code-background: rgb(148 163 184 / 0.16);
+  --teksara-inline-code-color: #e2e8f0;
+  --teksara-tooltip-border: #334155;
+  --teksara-tooltip-surface: #111519;
+  --teksara-tooltip-color: #e2e8f0;
+  --teksara-link-color: #7095c3;
+  --teksara-drop-color: #7095c3;
+  --teksara-selection-background: rgb(112 149 195 / 0.35);
+  --teksara-selection-color: #f8fafc;
+}
+
+html.dark teksara-editor[data-teksara-chrome="markdown"] .teksara-markdown-surface {
+  --_md-heading: #93c5fd;
+  --_md-bold: #fcd34d;
+  --_md-italic: #c084fc;
+  --_md-strike: #94a3b8;
+  --_md-marker: #c084fc;
+  --_md-quote: #94a3b8;
+  --_md-code: #86efac;
+  --_md-link: #7095c3;
+  --_md-tag: #5eead4;
+  --_md-table: #7dd3fc;
+  --_md-active-line: color-mix(in srgb, #94a3b8 14%, transparent);
+  --_md-active-line-num: #e2e8f0;
+  --_md-gutter-color: #64748b;
+  --_md-caret: #f8fafc;
+}

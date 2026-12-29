@@ -1,75 +1,34 @@
-# Nuxt Minimal Starter
+# kit-nuxt-poni
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Pure frontend starter dashboard berbasis **Nuxt 4**, **Vue 3**, **Pinia**, **Tailwind CSS v4**, **i18n (ID/EN)**, **Color Mode**, dan **Teksara Editor**.
 
-## Setup
+## Cara Pakai sebagai Template
 
-Make sure to install dependencies:
+Setelah repo ini di-push ke GitHub (public):
 
 ```bash
-# npm
+# Memakai pnpm
+pnpm create nuxt@latest dashboard-baru -t gh:username/kit-nuxt-poni
+
+# Memakai npm
+npm create nuxt@latest dashboard-baru -- -t gh:username/kit-nuxt-poni
+```
+
+## Development
+
+```bash
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+## Fitur Bawaan
 
-Build the application for production:
+- **Halaman:** Overview, Articles (termasuk editor Teksara & preview SEO), Categories, Media, Comments, Users, Settings (grid responsif), dan Login.
+- **Caching in-memory:** `shared/utils/studio-cache.ts` + `app/stores/studioLists.ts` + `app/composables/useStudioList.ts` dengan TTL per resource (`categories` 5m, `posts`/`users` 1m, `overview`/`comments` 15d), request deduplication, batas 40 entry, invalidasi relasional, dan sinkronisasi lintas tab via `BroadcastChannel`.
+- **Tema & Multibahasa:** Light/dark mode tersimpan di cookie serta bahasa Indonesia & English (`@nuxtjs/i18n`).
 
-```bash
-# npm
-npm run build
+## Panduan Integrasi ke Project Nyata (3 Titik Utama)
 
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+1. **Branding (`app/app.config.ts`)** — Ubah `name`, `wordmark`, `initials`, `domain`, dan `eyebrow` dari satu file.
+2. **Data & API (`shared/data/mock.ts` & `server/api/`)** — Ganti mock endpoint Nitro tipis di `server/api/` agar meneruskan request ke backend pilihan Anda (Golang, Hono, REST, GraphQL, dll.).
+3. **Autentikasi (`app/stores/auth.ts`)** — Ubah auth store mock lokal menjadi sesi autentikasi sungguhan, lalu tambahkan route middleware di `app/middleware/` jika halaman dashboard perlu dikunci.
